@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth dark">
 <head>
@@ -6,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>YS Airdrop — Portal Edukasi & Panduan Garapan Web3 Step-by-Step</title>
     <meta name="description" content="Belajar dan garap Airdrop, Testnet, Bug Bounty, dan Make.fun dari nol. Panduan step-by-step gratis, aman, dan ramah pemula.">
-    
+
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -81,7 +80,7 @@
         }
 
         .hero-grid-bg {
-            background-image: 
+            background-image:
                 radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 55%),
                 linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
@@ -101,6 +100,51 @@
         }
         ::-webkit-scrollbar-thumb:hover {
             background: #D4AF37;
+        }
+
+        /* ---- Web3 modern: kartu garapan ---- */
+        .project-card {
+            transition: transform .35s cubic-bezier(.22, 1, .36, 1), border-color .35s, box-shadow .35s;
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow: 0 18px 40px -18px rgba(212, 175, 55, 0.35), 0 0 0 1px rgba(212, 175, 55, 0.15);
+        }
+        .project-card:hover .card-arrow {
+            transform: translateX(4px);
+        }
+        .card-arrow {
+            transition: transform .3s ease;
+        }
+
+        /* Orb glow melayang di hero */
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-14px); }
+        }
+        .float-slow {
+            animation: float-slow 7s ease-in-out infinite;
+        }
+
+        /* Reveal saat scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sembunyikan scrollbar tab kategori */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
     </style>
 </head>
@@ -147,7 +191,7 @@
 
                 <!-- Action Buttons -->
                 <div class="flex items-center gap-3">
-                    <a href="https://t.me/" target="_blank" rel="noopener noreferrer" 
+                    <a href="https://t.me/web3_airdrop_ys" target="_blank" rel="noopener noreferrer"
                        class="gold-gradient-bg text-ys-bg font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-ys-gold/15 flex items-center gap-2 transition-transform active:scale-95">
                         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
                         <span>Gabung Telegram</span>
@@ -175,8 +219,10 @@
     <!-- ==========================================
          HERO SECTION
     =========================================== -->
-    <section id="beranda" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 hero-grid-bg border-b border-ys-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <section id="beranda" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 hero-grid-bg border-b border-ys-border overflow-hidden">
+        <!-- Orb glow Web3 -->
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[560px] rounded-full opacity-25 blur-3xl float-slow" style="background: radial-gradient(circle, rgba(212,175,55,0.5) 0%, transparent 65%);"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <!-- Top Pill Badge -->
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ys-card border border-ys-gold/30 text-xs sm:text-sm font-medium text-ys-goldLight mb-6 shadow-sm">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -191,7 +237,7 @@
 
             <!-- Subheadline -->
             <p class="mt-5 text-base sm:text-lg text-ys-muted max-w-2xl mx-auto leading-relaxed">
-                Daripada *scrolling* tanpa arah, pelajari cara mendapatkan penghasilan sampingan lewat <strong class="text-ys-text font-semibold">Airdrop, Testnet, Bug Bounty, & Make.fun</strong> dengan panduan *step-by-step* yang terkurasi dan anti-ribet.
+                Daripada *scrolling* tanpa arah, pelajari cara mendapatkan penghasilan sampingan lewat <strong class="text-ys-text font-semibold">Airdrop, Testnet, Bug Bounty, &amp; Make.fun</strong> dengan panduan *step-by-step* yang terkurasi dan anti-ribet.
             </p>
 
             <!-- Primary & Secondary CTA Buttons -->
@@ -204,8 +250,16 @@
                 </a>
             </div>
 
+            <!-- Live Stats -->
+            <div class="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm">
+                <div><span class="font-display font-extrabold text-xl text-ys-goldLight">5</span> <span class="text-ys-muted">Garapan Aktif</span></div>
+                <div><span class="font-display font-extrabold text-xl text-ys-goldLight">$0</span> <span class="text-ys-muted">Modal</span></div>
+                <div><span class="font-display font-extrabold text-xl text-ys-goldLight">4</span> <span class="text-ys-muted">Kategori</span></div>
+                <div><span class="font-display font-extrabold text-xl text-ys-goldLight">100%</span> <span class="text-ys-muted">Gratis</span></div>
+            </div>
+
             <!-- Trust & Value Bar -->
-            <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+            <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
                 <div class="bg-ys-card/80 border border-ys-border rounded-2xl p-4 flex items-center justify-center gap-3">
                     <div class="w-9 h-9 rounded-lg bg-ys-gold/15 text-ys-gold flex items-center justify-center font-bold">✓</div>
                     <div class="text-left">
@@ -217,14 +271,14 @@
                     <div class="w-9 h-9 rounded-lg bg-ys-gold/15 text-ys-gold flex items-center justify-center font-bold">$0</div>
                     <div class="text-left">
                         <p class="text-sm font-bold text-ys-text">Fokus Tanpa Modal</p>
-                        <p class="text-xs text-ys-muted">Prioritas garapan gratis & testnet</p>
+                        <p class="text-xs text-ys-muted">Prioritas garapan gratis &amp; testnet</p>
                     </div>
                 </div>
                 <div class="bg-ys-card/80 border border-ys-border rounded-2xl p-4 flex items-center justify-center gap-3">
                     <div class="w-9 h-9 rounded-lg bg-ys-gold/15 text-ys-gold flex items-center justify-center font-bold">🛡</div>
                     <div class="text-left">
                         <p class="text-sm font-bold text-ys-text">Link Terverifikasi</p>
-                        <p class="text-xs text-ys-muted">Edukasi keamanan & anti-phishing</p>
+                        <p class="text-xs text-ys-muted">Edukasi keamanan &amp; anti-phishing</p>
                     </div>
                 </div>
             </div>
@@ -244,13 +298,13 @@
                         Garapan Aktif &amp; Tutorial
                     </h2>
                     <p class="text-sm sm:text-base text-ys-muted mt-2 max-w-xl">
-                        Pilih kategori sesuai minatmu. Klik kartu garapan untuk membaca panduan lengkap beserta kode bonus/referral resmi.
+                        Pilih kategori sesuai minatmu. Klik kartu garapan untuk membuka situs resminya — semua gratis, tanpa deposit.
                     </p>
                 </div>
 
                 <!-- Search Bar -->
                 <div class="relative w-full md:w-72">
-                    <input type="text" id="searchInput" placeholder="Cari proyek (misal: Monad, Bounty...)" 
+                    <input type="text" id="searchInput" placeholder="Cari proyek (misal: Monad, Bounty...)"
                            class="w-full bg-ys-card border border-ys-border focus:border-ys-gold rounded-xl pl-10 pr-4 py-2.5 text-sm text-ys-text placeholder-ys-muted focus:outline-none transition-colors">
                     <svg class="w-4 h-4 text-ys-muted absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -310,7 +364,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <!-- Step 1 -->
-                <div class="bg-ys-card rounded-2xl p-6 sm:p-7 gold-border-glow transition-all relative overflow-hidden">
+                <div class="reveal bg-ys-card rounded-2xl p-6 sm:p-7 gold-border-glow transition-all relative overflow-hidden">
                     <span class="text-5xl font-display font-extrabold text-ys-gold/10 absolute top-4 right-5">01</span>
                     <div class="w-12 h-12 rounded-xl bg-ys-gold/15 border border-ys-gold/30 flex items-center justify-center text-ys-gold font-bold text-lg mb-5">
                         🔐
@@ -325,6 +379,308 @@
                 </div>
 
                 <!-- Step 2 -->
-                <div class="bg-ys-card rounded-2xl p-6 sm:p-7 gold-border-glow transition-all relative overflow-hidden">
+                <div class="reveal bg-ys-card rounded-2xl p-6 sm:p-7 gold-border-glow transition-all relative overflow-hidden">
                     <span class="text-5xl font-display font-extrabold text-ys-gold/10 absolute top-4 right-5">02</span>
-                    <div class="w-12 h-12 ro
+                    <div class="w-12 h-12 rounded-xl bg-ys-gold/15 border border-ys-gold/30 flex items-center justify-center text-ys-gold font-bold text-lg mb-5">
+                        🎯
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-ys-text">Pilih Garapan &amp; Kerjakan Tugas</h3>
+                    <p class="text-sm text-ys-muted mt-2.5 leading-relaxed">
+                        Pilih satu kartu di <strong class="text-ys-text">Garapan Aktif</strong>, buka situs resminya, hubungkan <strong class="text-ys-text">dompet burner</strong> (bukan dompet utama), lalu kerjakan tugasnya langkah demi langkah: faucet, quest sosial, sampai transaksi testnet.
+                    </p>
+                    <div class="mt-4 pt-4 border-t border-ys-border text-xs text-ys-goldLight font-medium">
+                        ✅ Satu garapan sampai selesai, baru pindah ke berikutnya.
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="reveal bg-ys-card rounded-2xl p-6 sm:p-7 gold-border-glow transition-all relative overflow-hidden">
+                    <span class="text-5xl font-display font-extrabold text-ys-gold/10 absolute top-4 right-5">03</span>
+                    <div class="w-12 h-12 rounded-xl bg-ys-gold/15 border border-ys-gold/30 flex items-center justify-center text-ys-gold font-bold text-lg mb-5">
+                        🏆
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-ys-text">Pantau, Klaim &amp; Catat Hasil</h3>
+                    <p class="text-sm text-ys-muted mt-2.5 leading-relaxed">
+                        Pantau status tiap garapan sampai tenggatnya. Kalau menang atau ada klaim token, klaim lewat <strong class="text-ys-text">situs resmi</strong> dan catat hasilnya. Ulangi rutin setiap hari — konsistensi yang dibayar.
+                    </p>
+                    <div class="mt-4 pt-4 border-t border-ys-border text-xs text-ys-goldLight font-medium">
+                        🚫 Jangan pernah kirim Seed Phrase / Private Key ke siapa pun.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         KAMUS WEB3
+    =========================================== -->
+    <section id="kamus" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-ys-gold">Kamus Web3</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ys-text mt-1">
+                    Istilah yang Sering Muncul
+                </h2>
+                <p class="text-sm sm:text-base text-ys-muted mt-2">
+                    Baru di Web3? Ini arti singkat istilah yang akan kamu temui di setiap garapan.
+                </p>
+            </div>
+            <div id="glossaryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Istilah di-render via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CTA TELEGRAM
+    =========================================== -->
+    <section class="py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal relative overflow-hidden rounded-3xl border border-ys-gold/30 bg-ys-card p-8 sm:p-12 text-center">
+                <div class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[420px] h-[420px] rounded-full opacity-20 blur-3xl" style="background: radial-gradient(circle, rgba(212,175,55,0.55) 0%, transparent 65%);"></div>
+                <div class="relative">
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ys-text">Jangan Ketinggalan Garapan Baru</h2>
+                    <p class="text-sm sm:text-base text-ys-muted mt-3 max-w-xl mx-auto">
+                        Garapan baru diumumkan dulu di kanal Telegram. Gabung gratis, tanpa spam.
+                    </p>
+                    <a href="https://t.me/web3_airdrop_ys" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 mt-7 gold-gradient-bg text-ys-bg font-bold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-xl shadow-ys-gold/20 transition-all hover:-translate-y-0.5">
+                        Gabung Kanal Telegram &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="border-t border-ys-border bg-ys-card/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-8">
+                <div class="max-w-sm">
+                    <p class="font-display font-extrabold text-lg text-ys-text">YS <span class="gold-gradient-text">AIRDROP</span></p>
+                    <p class="text-sm text-ys-muted mt-2 leading-relaxed">
+                        Portal edukasi &amp; panduan garapan Web3 step-by-step. Gratis, tanpa modal, ramah pemula.
+                    </p>
+                </div>
+                <div class="flex gap-12 text-sm">
+                    <div>
+                        <p class="font-bold text-ys-text mb-3">Navigasi</p>
+                        <ul class="space-y-2 text-ys-muted">
+                            <li><a href="#beranda" class="hover:text-ys-goldLight transition-colors">Beranda</a></li>
+                            <li><a href="#garapan" class="hover:text-ys-goldLight transition-colors">Garapan Aktif</a></li>
+                            <li><a href="#pemula" class="hover:text-ys-goldLight transition-colors">Panduan Pemula</a></li>
+                            <li><a href="#kamus" class="hover:text-ys-goldLight transition-colors">Kamus Web3</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="font-bold text-ys-text mb-3">Komunitas</p>
+                        <ul class="space-y-2 text-ys-muted">
+                            <li><a href="https://t.me/web3_airdrop_ys" target="_blank" rel="noopener noreferrer" class="hover:text-ys-goldLight transition-colors">Kanal Telegram</a></li>
+                            <li><a href="https://github.com/hunterairdrop197/Website-YS-AIRDROP" target="_blank" rel="noopener noreferrer" class="hover:text-ys-goldLight transition-colors">GitHub</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-ys-border text-xs text-ys-muted leading-relaxed">
+                <p>DYOR — lakukan riset sendiri sebelum mengikuti program apa pun. Semua garapan di sini gratis; jangan pernah membayar, mengirim aset, atau membagikan Seed Phrase / Private Key kepada siapa pun. Konten ini bersifat edukasi, bukan nasihat keuangan.</p>
+                <p class="mt-2">© <span id="year">2026</span> YS Airdrop. Dibangun dengan ☕ &amp; semangat gratisan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ================= Data garapan (terverifikasi, gratis) =================
+        const PROJECTS = [
+            {
+                name: "Gamatiles — The First Firing",
+                category: "Testnet",
+                icon: "🧱",
+                desc: "Testnet di GIWA Sepolia: kumpulkan HEAT dari tile, 100 HEAT = 1 tile dibakar (kiln). Undian hadiah, bukan airdrop terkonfirmasi.",
+                deadline: "Kiln ~24 Des 2026",
+                cost: "Gratis",
+                status: "Aktif",
+                url: "https://launch.gamatiles.com/firing"
+            },
+            {
+                name: "Ghostdrive — Testnet Vault + Poin",
+                category: "Testnet",
+                icon: "💾",
+                desc: "Simpan file di vault testnet dan kumpulkan poin dari alokasi komunitas 9,63% suplai. Faucet 36,9 test DRIVE/hari.",
+                deadline: "Mainnet 6 Mar 2027",
+                cost: "Gratis",
+                status: "Aktif",
+                url: "https://www.ghostdrive.com/"
+            },
+            {
+                name: "Orbinum — Season 1 Genesis Community",
+                category: "Airdrop",
+                icon: "🛡️",
+                desc: "Quest hub: bonus signup +30 kredit, quest sosial mingguan + quest testnet (shielding, private transfer). Tanpa KYC di awal.",
+                deadline: "Snapshot sewaktu-waktu (TGE Q4 2026)",
+                cost: "Gratis",
+                status: "Aktif",
+                url: "https://app.orbinum.network"
+            },
+            {
+                name: "Elyon — Testnet Season 1 (PTS → $ELN)",
+                category: "Testnet",
+                icon: "✨",
+                desc: "Faucet harian, kirim 1 ELN, delegasi 10 ELN, mint badge, tautkan X/Telegram/Discord. Hanya quest gratis.",
+                deadline: "TGE 28 Des 2026",
+                cost: "Gratis",
+                status: "Aktif",
+                url: "https://airdrop.elyon.network"
+            },
+            {
+                name: "Zayro — Roulette USDC (Testnet GIWA)",
+                category: "Airdrop",
+                icon: "🎡",
+                desc: "Kumpulkan poin dari check-in dan misi X, 500 poin = 1 spin roulette berhadiah USDC ($30 dan $10 masih tersedia). Undian, bukan airdrop token.",
+                deadline: "21 Des 2026, 17:00 WIB",
+                cost: "Gratis",
+                status: "Aktif",
+                url: "https://zayro.trade"
+            }
+        ];
+
+        const GLOSSARY = [
+            { term: "Airdrop", def: "Pembagian token gratis dari proyek ke pengguna, biasanya setelah menyelesaikan tugas atau memenuhi syarat tertentu." },
+            { term: "Testnet", def: "Jaringan uji coba blockchain — semua asetnya tidak bernilai uang asli, aman untuk belajar dan berlatih." },
+            { term: "Faucet", def: "Keran token testnet gratis yang bisa diklaim berkala untuk biaya transaksi di jaringan uji." },
+            { term: "Wallet / Dompet", def: "Aplikasi untuk menyimpan dan mengelola aset kripto (mis. MetaMask, Rabby, Phantom). Selalu pakai dompet burner untuk garapan." },
+            { term: "Seed Phrase", def: "12–24 kata rahasia pemulihan dompet. Siapa pun yang memilikinya bisa menguras dompetmu — jangan pernah dibagikan." },
+            { term: "Gas Fee", def: "Biaya transaksi di blockchain. Di testnet dibayar dengan token faucet, bukan uang asli." },
+            { term: "TGE", def: "Token Generation Event — momen token resmi diluncurkan dan mulai bisa diklaim atau diperdagangkan." },
+            { term: "KYC", def: "Verifikasi identitas (KTP/selfie). Di YS Airdrop, KYC hanya dilakukan bila ada hadiah yang harus diterima." },
+            { term: "Mainnet", def: "Jaringan utama blockchain tempat aset bernilai uang asli. Berbeda dengan testnet yang gratis." },
+            { term: "DYOR", def: "Do Your Own Research — lakukan riset sendiri sebelum mengikuti program apa pun." }
+        ];
+
+        // ================= Render kartu garapan =================
+        const grid = document.getElementById("projectsGrid");
+        const emptyState = document.getElementById("emptyState");
+        const searchInput = document.getElementById("searchInput");
+        let activeCategory = "Semua";
+
+        function badgeColor(category) {
+            if (category === "Testnet") return "bg-emerald-400/10 text-emerald-300 border-emerald-400/30";
+            if (category === "Airdrop") return "bg-sky-400/10 text-sky-300 border-sky-400/30";
+            if (category === "Bug Bounty") return "bg-rose-400/10 text-rose-300 border-rose-400/30";
+            if (category === "Make.fun") return "bg-amber-400/10 text-amber-300 border-amber-400/30";
+            return "bg-ys-gold/10 text-ys-goldLight border-ys-gold/30";
+        }
+
+        function renderProjects() {
+            const q = (searchInput.value || "").toLowerCase().trim();
+            const list = PROJECTS.filter(function (p) {
+                const byCat = activeCategory === "Semua" || p.category === activeCategory;
+                const byText = !q || (p.name + " " + p.desc + " " + p.category).toLowerCase().indexOf(q) !== -1;
+                return byCat && byText;
+            });
+
+            if (list.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+
+            grid.innerHTML = list.map(function (p) {
+                return '' +
+                    '<article class="project-card reveal visible bg-ys-card border border-ys-border rounded-2xl p-6 flex flex-col">' +
+                        '<div class="flex items-start justify-between gap-3">' +
+                            '<div class="w-11 h-11 rounded-xl bg-ys-gold/15 border border-ys-gold/30 flex items-center justify-center text-xl">' + p.icon + '</div>' +
+                            '<span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full border ' + badgeColor(p.category) + '">' +
+                                '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>' + p.status +
+                            '</span>' +
+                        '</div>' +
+                        '<h3 class="font-display font-bold text-lg text-ys-text mt-4 leading-snug">' + p.name + '</h3>' +
+                        '<p class="text-sm text-ys-muted mt-2 leading-relaxed flex-1">' + p.desc + '</p>' +
+                        '<div class="mt-5 pt-4 border-t border-ys-border space-y-1.5 text-xs">' +
+                            '<p><span class="text-ys-muted">Kategori:</span> <span class="font-semibold text-ys-text">' + p.category + '</span></p>' +
+                            '<p><span class="text-ys-muted">Tenggat:</span> <span class="font-semibold text-ys-text">' + p.deadline + '</span></p>' +
+                            '<p><span class="text-ys-muted">Biaya:</span> <span class="font-semibold text-emerald-300">' + p.cost + '</span></p>' +
+                        '</div>' +
+                        '<a href="' + p.url + '" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center justify-center gap-2 w-full gold-gradient-bg text-ys-bg font-bold text-sm px-4 py-3 rounded-xl transition-all hover:-translate-y-0.5">' +
+                            'Buka Situs Resmi <span class="card-arrow">&rarr;</span>' +
+                        '</a>' +
+                    '</article>';
+            }).join("");
+        }
+
+        // ================= Render kamus =================
+        document.getElementById("glossaryGrid").innerHTML = GLOSSARY.map(function (g) {
+            return '' +
+                '<div class="reveal bg-ys-card border border-ys-border rounded-2xl p-5 gold-border-glow transition-all">' +
+                    '<p class="font-display font-bold text-ys-goldLight">' + g.term + '</p>' +
+                    '<p class="text-sm text-ys-muted mt-1.5 leading-relaxed">' + g.def + '</p>' +
+                '</div>';
+        }).join("");
+
+        // ================= Filter kategori =================
+        document.querySelectorAll("#categoryTabs .cat-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                activeCategory = btn.getAttribute("data-category");
+                document.querySelectorAll("#categoryTabs .cat-btn").forEach(function (b) {
+                    b.classList.remove("active", "gold-gradient-bg", "text-ys-bg", "font-bold");
+                    b.classList.add("bg-ys-card", "text-ys-muted", "border", "border-ys-border", "font-semibold");
+                });
+                btn.classList.add("active", "gold-gradient-bg", "text-ys-bg", "font-bold");
+                btn.classList.remove("bg-ys-card", "text-ys-muted", "border", "border-ys-border", "font-semibold");
+                renderProjects();
+            });
+        });
+
+        // ================= Pencarian + reset =================
+        searchInput.addEventListener("input", renderProjects);
+        document.getElementById("resetFilterBtn").addEventListener("click", function () {
+            searchInput.value = "";
+            activeCategory = "Semua";
+            document.querySelectorAll("#categoryTabs .cat-btn").forEach(function (b) {
+                const isAll = b.getAttribute("data-category") === "Semua";
+                b.classList.toggle("active", isAll);
+                b.classList.toggle("gold-gradient-bg", isAll);
+                b.classList.toggle("text-ys-bg", isAll);
+                b.classList.toggle("font-bold", isAll);
+                b.classList.toggle("bg-ys-card", !isAll);
+                b.classList.toggle("text-ys-muted", !isAll);
+                b.classList.toggle("border", !isAll);
+                b.classList.toggle("border-ys-border", !isAll);
+                b.classList.toggle("font-semibold", !isAll);
+            });
+            renderProjects();
+        });
+
+        // ================= Menu mobile =================
+        var menuBtn = document.getElementById("mobileMenuBtn");
+        var mobileMenu = document.getElementById("mobileMenu");
+        menuBtn.addEventListener("click", function () {
+            mobileMenu.classList.toggle("hidden");
+        });
+        mobileMenu.querySelectorAll("a").forEach(function (a) {
+            a.addEventListener("click", function () {
+                mobileMenu.classList.add("hidden");
+            });
+        });
+
+        // ================= Reveal saat scroll =================
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                    e.target.classList.add("visible");
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll(".reveal").forEach(function (el) {
+            observer.observe(el);
+        });
+
+        // ================= Tahun footer + render awal =================
+        document.getElementById("year").textContent = new Date().getFullYear();
+        renderProjects();
+    </script>
+</body>
+</html>
