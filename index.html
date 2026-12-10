@@ -1,0 +1,330 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YS Airdrop — Portal Edukasi & Panduan Garapan Web3 Step-by-Step</title>
+    <meta name="description" content="Belajar dan garap Airdrop, Testnet, Bug Bounty, dan Make.fun dari nol. Panduan step-by-step gratis, aman, dan ramah pemula.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ys: {
+                            bg: '#141213',
+                            card: '#1B1819',
+                            elevated: '#231F21',
+                            border: '#2E292B',
+                            gold: '#D4AF37',
+                            goldLight: '#F2D675',
+                            goldDark: '#AA8216',
+                            text: '#F5F5F7',
+                            muted: '#A19E9F'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Brand Gradients & Effects matching YS Shield Logo */
+        body {
+            background-color: #141213;
+            color: #F5F5F7;
+            overflow-x: hidden;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F2D675 0%, #D4AF37 50%, #B38B1D 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #E5C76B 0%, #D4AF37 55%, #B89122 100%);
+        }
+
+        .gold-gradient-bg:hover {
+            background: linear-gradient(135deg, #F5DC86 0%, #DFBC46 55%, #C79F2B 100%);
+        }
+
+        .gold-border-glow {
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.05);
+        }
+
+        .gold-border-glow:hover {
+            border-color: rgba(212, 175, 55, 0.65);
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.18);
+        }
+
+        .glass-nav {
+            background: rgba(20, 18, 19, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .hero-grid-bg {
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 55%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141213;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2E292B;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-ys-gold selection:text-ys-bg">
+
+    <!-- ==========================================
+         NAVBAR (Sticky Glassmorphism)
+    =========================================== -->
+    <header class="fixed top-0 inset-x-0 z-40 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo (Custom SVG matching user's YS Shield Emblem) -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-ys-card border border-ys-gold/30 flex items-center justify-center p-1.5 group-hover:border-ys-gold transition-all shadow-lg">
+                        <svg viewBox="0 0 100 115" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="ysGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F2D675"/>
+                                    <stop offset="50%" stop-color="#D4AF37"/>
+                                    <stop offset="100%" stop-color="#AA8216"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Left Half Shield + Y Monogram -->
+                            <path d="M12 16 L47 8 V107 C28 96 12 79 12 56 V48 H24 V60 C24 72 32 82 41 88 V63 L21 44 V14 L30 12 V38 L41 48 V10 L47 8 Z" fill="url(#ysGoldGrad)"/>
+                            <!-- Right Half Shield + S Monogram -->
+                            <path d="M88 16 L53 8 V107 C72 96 88 79 88 56 V50 H63 V32 H76 V42 H88 V16 Z M59 17 L76 21 V26 H59 V48 H82 V57 C82 74 71 86 59 94 V82 C66 77 71 70 72 62 H59 V17 Z" fill="url(#ysGoldGrad)"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-ys-text">
+                            YS <span class="gold-gradient-text">AIRDROP</span>
+                        </span>
+                        <span class="hidden sm:block text-[10px] uppercase tracking-[0.2em] text-ys-muted -mt-1">Web3 Earning Hub</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ys-muted">
+                    <a href="#beranda" class="hover:text-ys-goldLight transition-colors">Beranda</a>
+                    <a href="#garapan" class="hover:text-ys-goldLight transition-colors">Garapan Aktif</a>
+                    <a href="#pemula" class="hover:text-ys-goldLight transition-colors">Panduan Pemula</a>
+                    <a href="#kamus" class="hover:text-ys-goldLight transition-colors">Kamus Web3</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-3">
+                    <a href="https://t.me/" target="_blank" rel="noopener noreferrer" 
+                       class="gold-gradient-bg text-ys-bg font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-ys-gold/15 flex items-center gap-2 transition-transform active:scale-95">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                        <span>Gabung Telegram</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-ys-card border border-ys-border text-ys-text hover:border-ys-gold">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden bg-ys-card border-b border-ys-border px-4 pt-2 pb-5 space-y-2">
+            <a href="#beranda" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ys-text hover:bg-ys-elevated">Beranda</a>
+            <a href="#garapan" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ys-text hover:bg-ys-elevated">Garapan Aktif</a>
+            <a href="#pemula" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ys-text hover:bg-ys-elevated">Panduan Pemula ($0)</a>
+            <a href="#kamus" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-ys-text hover:bg-ys-elevated">Kamus Web3</a>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HERO SECTION
+    =========================================== -->
+    <section id="beranda" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 hero-grid-bg border-b border-ys-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Top Pill Badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ys-card border border-ys-gold/30 text-xs sm:text-sm font-medium text-ys-goldLight mb-6 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Update Garapan Harian • 100% Ramah Pemula</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-ys-text max-w-4xl mx-auto leading-[1.15]">
+                Ubah Waktu Luang Jadi <br class="hidden sm:block">
+                <span class="gold-gradient-text">Cuan Digital dari Web3</span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="mt-5 text-base sm:text-lg text-ys-muted max-w-2xl mx-auto leading-relaxed">
+                Daripada *scrolling* tanpa arah, pelajari cara mendapatkan penghasilan sampingan lewat <strong class="text-ys-text font-semibold">Airdrop, Testnet, Bug Bounty, & Make.fun</strong> dengan panduan *step-by-step* yang terkurasi dan anti-ribet.
+            </p>
+
+            <!-- Primary & Secondary CTA Buttons -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#garapan" class="w-full sm:w-auto gold-gradient-bg text-ys-bg font-bold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-xl shadow-ys-gold/20 transition-all hover:-translate-y-0.5">
+                    Mulai Garapan Hari Ini &rarr;
+                </a>
+                <a href="#pemula" class="w-full sm:w-auto bg-ys-card hover:bg-ys-elevated text-ys-text border border-ys-border hover:border-ys-gold/50 font-semibold text-sm sm:text-base px-7 py-3.5 rounded-xl transition-all">
+                    Panduan Pemula ($0 Modal)
+                </a>
+            </div>
+
+            <!-- Trust & Value Bar -->
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+                <div class="bg-ys-card/80 border border-ys-border rounded-2xl p-4 flex items-center justify-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-ys-gold/15 text-ys-gold flex items-center justify-center font-bold">✓</div>
+                    <div class="text-left">
+                        <p class="text-sm font-bold text-ys-text">Step-by-Step Jelas</p>
+                        <p class="text-xs text-ys-muted">Urutan kerja dari 0 sampai selesai</p>
+                    </div>
+                </div>
+                <div class="bg-ys-card/80 border border-ys-border rounded-2xl p-4 flex items-center justify-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-ys-gold/15 text-ys-gold flex items-center justify-center font-bold">$0</div>
+                    <div class="text-left">
+                        <p class="text-sm font-bold text-ys-text">Fokus Tanpa Modal</p>
+                        <p class="text-xs text-ys-muted">Prioritas garapan gratis & testnet</p>
+                    </div>
+                </div>
+                <div class="bg-ys-card/80 border border-ys-border rounded-2xl p-4 flex items-center justify-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-ys-gold/15 text-ys-gold flex items-center justify-center font-bold">🛡</div>
+                    <div class="text-left">
+                        <p class="text-sm font-bold text-ys-text">Link Terverifikasi</p>
+                        <p class="text-xs text-ys-muted">Edukasi keamanan & anti-phishing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         MAIN CATALOG: GARAPAN AKTIF & TERKURASI
+    =========================================== -->
+    <section id="garapan" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-ys-gold">Katalog Peluang Terpilih</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ys-text mt-1">
+                        Garapan Aktif &amp; Tutorial
+                    </h2>
+                    <p class="text-sm sm:text-base text-ys-muted mt-2 max-w-xl">
+                        Pilih kategori sesuai minatmu. Klik kartu garapan untuk membaca panduan lengkap beserta kode bonus/referral resmi.
+                    </p>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="relative w-full md:w-72">
+                    <input type="text" id="searchInput" placeholder="Cari proyek (misal: Monad, Bounty...)" 
+                           class="w-full bg-ys-card border border-ys-border focus:border-ys-gold rounded-xl pl-10 pr-4 py-2.5 text-sm text-ys-text placeholder-ys-muted focus:outline-none transition-colors">
+                    <svg class="w-4 h-4 text-ys-muted absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Interactive Category Tabs -->
+            <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-3 mb-8 no-scrollbar">
+                <button data-category="Semua" class="cat-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap gold-gradient-bg text-ys-bg">
+                    Semua Garapan
+                </button>
+                <button data-category="Airdrop" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-ys-card text-ys-muted border border-ys-border hover:border-ys-gold/50 hover:text-ys-text transition-all whitespace-nowrap">
+                    🪂 Airdrop
+                </button>
+                <button data-category="Testnet" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-ys-card text-ys-muted border border-ys-border hover:border-ys-gold/50 hover:text-ys-text transition-all whitespace-nowrap">
+                    🧪 Testnet ($0)
+                </button>
+                <button data-category="Bug Bounty" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-ys-card text-ys-muted border border-ys-border hover:border-ys-gold/50 hover:text-ys-text transition-all whitespace-nowrap">
+                    🐞 Bug Bounty
+                </button>
+                <button data-category="Make.fun" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-ys-card text-ys-muted border border-ys-border hover:border-ys-gold/50 hover:text-ys-text transition-all whitespace-nowrap">
+                    ⚡ Make.fun &amp; Meme
+                </button>
+            </div>
+
+            <!-- Cards Grid (Populated via JS) -->
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamic Cards Rendered Here -->
+            </div>
+
+            <!-- Empty State (If search finds nothing) -->
+            <div id="emptyState" class="hidden text-center py-16 bg-ys-card rounded-2xl border border-ys-border">
+                <p class="text-lg font-bold text-ys-text">Garapan tidak ditemukan</p>
+                <p class="text-sm text-ys-muted mt-1">Coba gunakan kata kunci lain atau pilih kategori "Semua Garapan".</p>
+                <button id="resetFilterBtn" class="mt-4 px-5 py-2 rounded-xl bg-ys-elevated text-ys-gold text-sm font-semibold border border-ys-gold/30 hover:bg-ys-gold hover:text-ys-bg transition-colors">
+                    Reset Pencarian
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         BEGINNER ROADMAP: "MULAI DARI SINI"
+    =========================================== -->
+    <section id="pemula" class="py-16 sm:py-24 bg-ys-card/50 border-y border-ys-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-ys-gold">Roadmap Pemula</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-ys-text mt-1">
+                    Baru Pertama Kali? Mulai dari 3 Langkah Ini
+                </h2>
+                <p class="text-sm sm:text-base text-ys-muted mt-3">
+                    Semua alat yang kamu butuhkan 100% gratis dan bisa dikerjakan lewat HP maupun laptop.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Step 1 -->
+                <div class="bg-ys-card rounded-2xl p-6 sm:p-7 gold-border-glow transition-all relative overflow-hidden">
+                    <span class="text-5xl font-display font-extrabold text-ys-gold/10 absolute top-4 right-5">01</span>
+                    <div class="w-12 h-12 rounded-xl bg-ys-gold/15 border border-ys-gold/30 flex items-center justify-center text-ys-gold font-bold text-lg mb-5">
+                        🔐
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-ys-text">Siapkan Amunisi &amp; Wallet</h3>
+                    <p class="text-sm text-ys-muted mt-2.5 leading-relaxed">
+                        Install ekstensi/aplikasi <strong class="text-ys-text">Rabby Wallet</strong> atau <strong class="text-ys-text">MetaMask</strong> (EVM) dan <strong class="text-ys-text">Phantom</strong> (Solana). Buat akun X (Twitter), Discord, dan Telegram khusus garapan.
+                    </p>
+                    <div class="mt-4 pt-4 border-t border-ys-border text-xs text-ys-goldLight font-medium">
+                        ⚠️ Catat 12 kata Seed Phrase di kertas, jangan pernah simpan di galeri/cloud!
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-ys-card rounded-2xl p-6 sm:p-7 gold-border-glow transition-all relative overflow-hidden">
+                    <span class="text-5xl font-display font-extrabold text-ys-gold/10 absolute top-4 right-5">02</span>
+                    <div class="w-12 h-12 ro
